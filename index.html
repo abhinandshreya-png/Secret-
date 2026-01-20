@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Coco ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+#lockScreen{
+  text-align:center;
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+
+#lockScreen h1{
+  font-family:'Great Vibes', cursive;
+  font-size:40px;
+  color:#ff4b6e;
+}
+
+input{
+  padding:12px;
+  width:100%;
+  margin-top:15px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  text-align:center;
+  font-size:16px;
+}
+
+button{
+  margin-top:15px;
+  padding:12px 20px;
+  border:none;
+  border-radius:10px;
+  background:#ff4b6e;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+small{
+  display:block;
+  margin-top:10px;
+  color:#666;
+}
+
+#content{
+  display:none;
+  text-align:center;
+  padding:20px;
+}
+
+h2{
+  font-family:'Great Vibes', cursive;
+  font-size:50px;
+  color:#fff;
+}
+
+p{
+  color:white;
+  font-size:18px;
+  margin:10px 0;
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:15px;
+  margin-top:20px;
+}
+
+.gallery img{
+  width:100%;
+  border-radius:20px;
+  transition:0.3s;
+}
+
+.gallery img:hover{
+  transform:scale(1.05);
+}
+
+.heart{
+  position:fixed;
+  color:#ff4b6e;
+  font-size:20px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="lockScreen">
+  <h1>Hello Coco 💖</h1>
+  <p>Enter the secret code to unlock love</p>
+  <input type="password" id="pass" placeholder="Password">
+  <button onclick="check()">Enter 💌</button>
+  <small>Hint: Your nickname 💕</small>
+</div>
+
+<div id="content">
+  <audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <h2>My Coco 💕</h2>
+  <p>Every heart of mine is yours ❤️</p>
+  <p>I love you so much, Coco 🌹</p>
+  <p>You are my Valentine 💘</p>
+  <p>Forever my Coco, my Shreya 🥰</p>
+
+  <div class="gallery">
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+    <img src="photo4.jpg">
+    <img src="photo5.jpg">
+    <img src="photo6.jpg">
+    <img src="photo7.jpg">
+    <img src="photo8.jpg">
+  </div>
+</div>
+
+<script>
+function check(){
+  if(document.getElementById("pass").value==="Coco"){
+    document.getElementById("lockScreen").style.display="none";
+    document.getElementById("content").style.display="block";
+    hearts();
+  }else{
+    alert("Oops 😘 Try again, Coco");
+  }
+}
+
+function hearts(){
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },300);
+}
+</script>
+
+</body>
+</html>
